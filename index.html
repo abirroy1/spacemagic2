@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MagicSpace ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="starfield"></div>
+
+<!-- LOGIN -->
+<div class="screen" id="loginScreen">
+  <div class="login-card">
+    <div class="wizard-logo-wrap">
+      <img class="wizard-logo" src="assets/wizard-logo.png" alt="Wizard">
+    </div>
+    <h1 class="login-title">MagicSpace</h1>
+    <p class="login-subtitle">✦ The Enchanted Arena ✦</p>
+    <div class="input-wrap">
+      <label for="usernameInput">Your Wizard Name</label>
+      <input class="magic-input" type="text" id="usernameInput" placeholder="Enter your name..." maxlength="20" autocomplete="off">
+      <p class="error-msg" id="loginError">✦ Please enter a wizard name!</p>
+    </div>
+    <button class="btn-enter" id="enterBtn">✨ Enter the Arena ✨</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="screen hidden" id="gameScreen">
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hud">
+    <div class="hud-card">
+      <span style="font-size:1em">🔮</span>
+      <div><div class="hud-label">Wizard</div><div class="hud-value" id="hudName">—</div></div>
+    </div>
+    <div class="hud-card">
+      <span style="font-size:1em">✨</span>
+      <div><div class="hud-label">Score</div><div class="hud-value" id="hudScore">0</div></div>
+    </div>
+    <div class="hud-card" style="flex:1;max-width:180px">
+      <span style="font-size:1em">💖</span>
+      <div style="flex:1">
+        <div class="hud-label">HP</div>
+        <div class="hud-bar"><div class="hud-health-fill" id="hudHealthFill" style="width:100%"></div></div>
+      </div>
+      <div class="hud-value" id="hudHealthVal" style="font-size:.72rem">100</div>
+    </div>
+    <div class="hud-card" style="flex:1;max-width:180px">
+      <span style="font-size:1em">⚡</span>
+      <div style="flex:1">
+        <div class="hud-label">Power</div>
+        <div class="hud-bar"><div class="hud-power-fill" id="hudPowerFill" style="width:100%"></div></div>
+      </div>
+      <div class="hud-value" id="hudPowerVal" style="font-size:.72rem">100</div>
+    </div>
+    <div class="hud-card">
+      <span style="font-size:1em">🌊</span>
+      <div><div class="hud-label">Wave</div><div class="hud-value" id="hudWave">1</div></div>
+    </div>
+  </div>
+
+  <!-- Skills Bar -->
+  <div id="skillsBar">
+    <div class="skill-slot" id="skill1Slot">
+      <div class="skill-cost" id="skill1Cost">20⚡</div>
+      <div class="skill-icon">🌸</div>
+      <div class="skill-key">1</div>
+      <div class="skill-name">Flower Blast</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" id="skill1Bar" style="width:100%"></div></div>
+      <div class="skill-cooldown-mask" id="skill1CD"></div>
+    </div>
+    <div class="skill-slot" id="skill2Slot">
+      <div class="skill-cost" id="skill2Cost">35⚡</div>
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-key">2</div>
+      <div class="skill-name">Bloom Shield</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" id="skill2Bar" style="width:100%"></div></div>
+      <div class="skill-cooldown-mask" id="skill2CD"></div>
+    </div>
+    <div class="skill-slot" id="skill3Slot">
+      <div class="skill-cost" id="skill3Cost">60⚡</div>
+      <div class="skill-icon">🌪️</div>
+      <div class="skill-key">3</div>
+      <div class="skill-name">Petal Storm</div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" id="skill3Bar" style="width:100%"></div></div>
+      <div class="skill-cooldown-mask" id="skill3CD"></div>
+    </div>
+  </div>
+
+  <div id="leaderboard">
+    <h3>✦ Top Wizards ✦</h3>
+    <div id="lbEntries"></div>
+  </div>
+
+  <div id="controls-hint">
+    WASD/↑↓←→ Move &nbsp;|&nbsp; Click/Space Blast<br>
+    1 Flower Blast &nbsp;|&nbsp; 2 Bloom Shield &nbsp;|&nbsp; 3 Petal Storm
+  </div>
+</div>
+
+<!-- GAME OVER -->
+<div class="screen hidden" id="gameOverScreen">
+  <div class="gameover-card">
+    <div class="go-title">Game Over</div>
+    <p class="go-subtitle">The shadows claimed the arena…</p>
+    <div class="go-stat"><span class="go-stat-label">Wizard</span><span class="go-stat-val" id="goName">—</span></div>
+    <div class="go-stat"><span class="go-stat-label">Final Score</span><span class="go-stat-val" id="goScore">0</span></div>
+    <div class="go-stat"><span class="go-stat-label">Logo Collected</span><span class="go-stat-val" id="goFlowers">0</span></div>
+    <div class="go-stat"><span class="go-stat-label">Enemies Defeated</span><span class="go-stat-val" id="goEnemies">0</span></div>
+    <button class="btn-restart" id="restartBtn">🌸 Play Again</button>
+    <button class="btn-logout" id="logoutBtn">↩ Change Wizard</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
